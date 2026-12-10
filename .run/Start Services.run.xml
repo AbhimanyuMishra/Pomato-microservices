@@ -1,0 +1,8 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Start Services" type="PowerShellConfigurationType" factoryName="PowerShell">
+    <option name="scriptMode" value="FILE" />
+    <option name="scriptPath" value="$PROJECT_DIR$/start-services.ps1" />
+    <option name="workingDirectory" value="$PROJECT_DIR$" />
+    <method v="2" />
+  </configuration>
+</component>
