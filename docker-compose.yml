@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: pomato-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: pomato_users
+      POSTGRES_USER: pomato_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - pomato_postgres_data:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pomato_user -d pomato_users"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pomato_postgres_data:
