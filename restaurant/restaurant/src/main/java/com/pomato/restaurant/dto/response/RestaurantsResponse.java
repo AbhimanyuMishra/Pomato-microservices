@@ -1,0 +1,23 @@
+package com.pomato.restaurant.dto.response;
+        import com.pomato.restaurant.enums.RestaurantApprovalStatus;
+import com.pomato.restaurant.enums.RestaurantOperationalStatus;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record RestaurantsResponse(
+            UUID restaurantId,
+        String restaurantName,
+        String legalBusinessName,
+        String description,
+        String logoUrl,
+        String coverImageUrl,
+        String businessEmail,
+        String businessPhone,
+        String cuisineDescription,
+        RestaurantApprovalStatus approvalStatus,
+        RestaurantOperationalStatus operationalStatus,
+        BigDecimal averageRating,
+        Instant createdAt,
+        Instant updatedAt,
+        Long version
+        ) {}

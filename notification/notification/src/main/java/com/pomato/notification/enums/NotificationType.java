@@ -1,0 +1,17 @@
+package com.pomato.notification.enums;
+
+public enum NotificationType {
+    ORDER_CREATED,
+    ORDER_CONFIRMED,
+    ORDER_PREPARING,
+    ORDER_READY,
+    ORDER_PICKED_UP,
+    ORDER_DELIVERED,
+    ORDER_CANCELLED,
+    PAYMENT_SUCCESS,
+    PAYMENT_FAILED,
+    REFUND_INITIATED,
+    REFUND_COMPLETED,
+    PROMOTIONAL,
+    GENERAL
+}

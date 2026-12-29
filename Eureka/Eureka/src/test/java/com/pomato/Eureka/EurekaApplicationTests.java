@@ -1,4 +1,4 @@
-package com.pomato.Eureka;
+package com.pomato.eureka;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

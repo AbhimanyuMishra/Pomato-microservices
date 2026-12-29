@@ -1,45 +1,65 @@
-package com.pomato.entity;
+package com.pomato.userservice.entity;
+
+import com.pomato.userservice.enums.AccountStatus;
+import com.pomato.userservice.enums.Gender;
 import jakarta.persistence.*;
-import lombok.*;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
+import lombok.*;
 
 @Entity
+@Table(name = "users")
 @Getter
 @Setter
-@AllArgsConstructor
-@NoArgsConstructor
 @Builder
-@Table( name ="users")
+@NoArgsConstructor
+@AllArgsConstructor
 public class Users {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "user_id", nullable = false, updatable = false, unique = true)
+    @Column(name = "user_id")
     private UUID userId;
-    @Column(name="first_name", nullable = false)
+
+    @Column(name = "first_name", length = 100)
     private String firstName;
-    @Column(name="last_name")
+
+    @Column(name = "last_name", length = 100)
     private String lastName;
-    @Column(name="email", nullable = false, unique = true)
+
+    @Column(name = "email", length = 255)
     private String email;
-    @Column(name="password", nullable = false)
-    private String password;
-    @Column (name="dob", nullable = false)
-   private LocalDate DateOfBirth;
-    @Column(name="phone_no", nullable = false, unique = true)
-   private String phoneNo;
-    //@Enumerated(EnumType.STRING)
-    //@Column(name="role", nullable = false)
-//    private UserRoles role;
-//    @Column(name="enabled", nullable = false)
-//    @Builder.Default
-//    private Boolean enabled= true;
-//    @Column(name="email_verified", nullable = false)
-//    @Builder.Default
-//    private Boolean emailVerified =false;
-//
 
+    @Column(name = "phone", length = 20)
+    private String phone;
 
+    @Column(name = "dob")
+    private LocalDate dob;
+
+    @Column(name = "gender", length = 20)
+    private Gender gender;
+
+    @Column(name = "profile_image_url")
+    private String profileImageUrl;
+
+    @Column(name = "account_status", length = 30)
+    private AccountStatus accountStatus;
+
+    @Column(name = "email_verified")
+    private Boolean emailVerified;
+
+    @Column(name = "phone_verified")
+    private Boolean phoneVerified;
+
+    @Column(name = "created_at")
+    private Instant createdAt;
+
+    @Column(name = "updated_at")
+    private Instant updatedAt;
+
+    @Version
+    @Column(name = "version")
+    private Long version;
 
 }

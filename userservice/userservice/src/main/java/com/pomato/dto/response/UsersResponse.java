@@ -1,0 +1,22 @@
+package com.pomato.userservice.dto.response;
+        import com.pomato.user.enums.AccountStatus;
+import com.pomato.userservice.enums.Gender;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.UUID;
+        public record UsersResponse(
+            UUID userId,
+        String firstName,
+        String lastName,
+        String email,
+        String phone,
+        LocalDate dob,
+        Gender gender,
+        String profileImageUrl,
+        AccountStatus accountStatus,
+        Boolean emailVerified,
+        Boolean phoneVerified,
+        Instant createdAt,
+        Instant updatedAt,
+        Long version
+        ) {}

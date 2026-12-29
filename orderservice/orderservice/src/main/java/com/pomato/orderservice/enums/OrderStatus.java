@@ -1,0 +1,18 @@
+package com.pomato.orderservice.enums;
+
+public enum OrderStatus {
+    CREATED,
+    PAYMENT_PENDING,
+    CONFIRMED,
+    RESTAURANT_ACCEPTED,
+    RESTAURANT_REJECTED,
+    PREPARING,
+    READY_FOR_PICKUP,
+    PICKED_UP,
+    OUT_FOR_DELIVERY,
+    DELIVERED,
+    CANCELLATION_REQUESTED,
+    CANCELLED,
+    DELIVERY_FAILED,
+    RETURNED
+}

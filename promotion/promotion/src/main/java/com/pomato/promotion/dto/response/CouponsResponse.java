@@ -1,0 +1,23 @@
+package com.pomato.promotion.dto.response;
+        import com.pomato.promotion.enums.CouponStatus;
+import com.pomato.promotion.enums.DiscountType;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record CouponsResponse(
+            UUID couponId,
+        String couponCode,
+        String couponName,
+        String description,
+        DiscountType discountType,
+        BigDecimal discountValue,
+        BigDecimal maximumDiscount,
+        BigDecimal minimumOrderAmount,
+        Integer usageLimit,
+        Integer perUserLimit,
+        Instant validFrom,
+        Instant validUntil,
+        CouponStatus couponStatus,
+        Instant createdAt,
+        Instant updatedAt
+        ) {}

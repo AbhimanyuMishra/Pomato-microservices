@@ -1,0 +1,22 @@
+package com.pomato.paymentservice.dto.response;
+        import com.pomato.payment.enums.PaymentMethod;
+import com.pomato.paymentservice.enums.PaymentProvider;
+import com.pomato.paymentservice.enums.PaymentStatus;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record PaymentsResponse(
+            UUID paymentId,
+        UUID orderId,
+        UUID userId,
+        BigDecimal amount,
+        String currency,
+        PaymentMethod paymentMethod,
+        PaymentProvider paymentProvider,
+        PaymentStatus paymentStatus,
+        String providerPaymentId,
+        String idempotencyKey,
+        Instant paidAt,
+        Instant createdAt,
+        Instant updatedAt
+        ) {}

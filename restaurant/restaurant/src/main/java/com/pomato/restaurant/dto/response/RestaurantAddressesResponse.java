@@ -1,0 +1,20 @@
+package com.pomato.restaurant.dto.response;
+        import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record RestaurantAddressesResponse(
+            UUID addressId,
+        UUID branchId,
+        String addressLine1,
+        String addressLine2,
+        String landmark,
+        String locality,
+        String city,
+        String state,
+        String postalCode,
+        String countryCode,
+        BigDecimal latitude,
+        BigDecimal longitude,
+        Instant createdAt,
+        Instant updatedAt
+        ) {}

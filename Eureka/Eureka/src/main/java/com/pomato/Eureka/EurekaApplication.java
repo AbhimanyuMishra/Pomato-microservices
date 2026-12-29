@@ -1,4 +1,4 @@
-package com.pomato.Eureka;
+package com.pomato.eureka;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,0 +1,29 @@
+package com.pomato.addressservice.dto.response;
+        import com.pomato.address.enums.AddressStatus;
+import com.pomato.addressservice.enums.AddressType;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record UserAddressesResponse(
+            UUID addressId,
+        UUID userId,
+        AddressType addressType,
+        String label,
+        String recipientName,
+        String recipientPhone,
+        String addressLine1,
+        String addressLine2,
+        String landmark,
+        String locality,
+        String city,
+        String state,
+        String postalCode,
+        String countryCode,
+        BigDecimal latitude,
+        BigDecimal longitude,
+        Boolean isDefault,
+        AddressStatus addressStatus,
+        Instant createdAt,
+        Instant updatedAt,
+        Long version
+        ) {}

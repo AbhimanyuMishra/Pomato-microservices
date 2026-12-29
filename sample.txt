@@ -1,0 +1,83 @@
+2. User Service
+Database: user_db
+
+Responsible for user profiles, roles and account management.
+Entity: users
+Column	SQL type
+user_id (PK)	UUID
+first_name	VARCHAR(100)
+last_name	VARCHAR(100)
+email	VARCHAR(255)
+phone	VARCHAR(20)
+dob	DATE
+gender	VARCHAR(20)
+profile_image_url	TEXT
+account_status	VARCHAR(30)
+email_verified	BOOLEAN
+phone_verified	BOOLEAN
+created_at	TIMESTAMPTZ
+updated_at	TIMESTAMPTZ
+version	BIGINT
+Entity: user_roles
+Column	SQL type
+user_id (PK)	UUID
+role (PK)	VARCHAR(30)
+assigned_at	TIMESTAMPTZ
+assigned_by	UUID
+Entity: user_role_grants
+Column	SQL type
+grant_id (PK)	UUID
+user_id	UUID
+role	VARCHAR(30)
+grant_status	VARCHAR(30)
+granted_by	UUID
+granted_at	TIMESTAMPTZ
+revoked_at	TIMESTAMPTZ
+Entity: user_preferences
+Column	SQL type
+preference_id (PK)	UUID
+user_id	UUID
+preferred_language	VARCHAR(20)
+preferred_currency	CHAR(3)
+vegetarian_preference	VARCHAR(30)
+marketing_notifications	BOOLEAN
+order_notifications	BOOLEAN
+created_at	TIMESTAMPTZ
+updated_at	TIMESTAMPTZ
+Entity: user_status_history
+Column	SQL type
+history_id (PK)	UUID
+user_id	UUID
+previous_status	VARCHAR(30)
+new_status	VARCHAR(30)
+reason	TEXT
+changed_by	UUID
+changed_at	TIMESTAMPTZ
+
+Enums
+UserRole
+- CUSTOMER
+- ADMIN
+- RESTAURANT
+- DELIVERY
+AccountStatus
+- ACTIVE
+- INACTIVE
+- SUSPENDED
+- DELETED
+- PENDING_VERIFICATION
+Gender
+- MALE
+- FEMALE
+- OTHER
+- PREFER_NOT_TO_SAY
+GrantStatus
+- ACTIVE
+- REVOKED
+- EXPIRED
+VegetarianPreference
+- VEG
+- NON_VEG
+- EGGETARIAN
+- VEGAN
+- NO_PREFERENCE

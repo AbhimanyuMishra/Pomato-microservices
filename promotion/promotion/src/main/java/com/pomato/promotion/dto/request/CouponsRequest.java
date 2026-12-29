@@ -1,0 +1,19 @@
+package com.pomato.promotion.dto.request;
+        import com.pomato.promotion.enums.CouponStatus;
+import com.pomato.promotion.enums.DiscountType;
+import java.math.BigDecimal;
+import java.time.Instant;
+        public record CouponsRequest(
+            String couponCode,
+        String couponName,
+        String description,
+        DiscountType discountType,
+        BigDecimal discountValue,
+        BigDecimal maximumDiscount,
+        BigDecimal minimumOrderAmount,
+        Integer usageLimit,
+        Integer perUserLimit,
+        Instant validFrom,
+        Instant validUntil,
+        CouponStatus couponStatus
+        ) {}

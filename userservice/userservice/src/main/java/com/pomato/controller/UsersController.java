@@ -1,28 +1,47 @@
-package com.pomato.controller;
+package com.pomato.userservice.controller;
 
-import com.pomato.dto.request.UserRequestDto;
-import com.pomato.dto.response.UserResponseDto;
-import com.pomato.service.UserService;
-import jakarta.validation.Valid;
-import lombok.AllArgsConstructor;
+import com.pomato.userservice.dto.request.UsersRequest;
+import com.pomato.userservice.dto.response.UsersResponse;
+import com.pomato.userservice.service.UsersService;
+import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/v1/user")
-@AllArgsConstructor
-
+@RequestMapping("/api/v1/users")
 public class UsersController {
-    private final UserService userService;
+    private final UsersService service;
 
+    public UsersController(UsersService service) {
+        this.service = service;
+    }
 
-    @PostMapping("/sign-up")
-    public ResponseEntity<UserResponseDto> userRegistration(@Valid @RequestBody UserRequestDto request){
-     UserResponseDto response = userService.createUsers(request);
-     return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    @PostMapping
+    public ResponseEntity<UsersResponse> create(@RequestBody UsersRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
+    }
+
+    @GetMapping
+    public ResponseEntity<List<UsersResponse>> getAll() {
+        return ResponseEntity.ok(service.getAll());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<UsersResponse> getById(@PathVariable UUID id) {
+        return ResponseEntity.ok(service.getById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UsersResponse> update(
+            @PathVariable UUID id, @RequestBody UsersRequest request) {
+        return ResponseEntity.ok(service.update(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

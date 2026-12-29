@@ -1,0 +1,21 @@
+package com.pomato.deliveryservice.dto.response;
+        import com.pomato.delivery.enums.AgentAvailabilityStatus;
+import com.pomato.deliveryservice.enums.AgentOnboardingStatus;
+import com.pomato.deliveryservice.enums.AgentVerificationStatus;
+import com.pomato.deliveryservice.enums.VehicleType;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record DeliveryAgentsResponse(
+            UUID agentId,
+        UUID userId,
+        VehicleType vehicleType,
+        String vehicleRegistrationNumber,
+        String drivingLicenseNumber,
+        AgentVerificationStatus verificationStatus,
+        AgentAvailabilityStatus availabilityStatus,
+        AgentOnboardingStatus onboardingStatus,
+        BigDecimal rating,
+        Instant createdAt,
+        Instant updatedAt
+        ) {}

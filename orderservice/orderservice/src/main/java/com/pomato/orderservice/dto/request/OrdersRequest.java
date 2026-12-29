@@ -1,0 +1,29 @@
+package com.pomato.orderservice.dto.request;
+        import com.pomato.order.enums.OrderStatus;
+import com.pomato.orderservice.enums.OrderType;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+        public record OrdersRequest(
+            String orderNumber,
+        UUID userId,
+        UUID restaurantId,
+        UUID branchId,
+        UUID addressId,
+        OrderType orderType,
+        OrderStatus orderStatus,
+        BigDecimal subtotalAmount,
+        BigDecimal discountAmount,
+        BigDecimal taxAmount,
+        BigDecimal deliveryFee,
+        BigDecimal packagingFee,
+        BigDecimal platformFee,
+        BigDecimal totalAmount,
+        String currency,
+        String specialInstructions,
+        Instant estimatedDeliveryAt,
+        Instant placedAt,
+        Instant confirmedAt,
+        Instant deliveredAt,
+        Instant cancelledAt
+        ) {}
