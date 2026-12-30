@@ -1,8 +1,8 @@
-package com.pomato.userservice.controller;
+package com.pomato.controller;
 
-import com.pomato.userservice.dto.request.UsersRequest;
-import com.pomato.userservice.dto.response.UsersResponse;
-import com.pomato.userservice.service.UsersService;
+import com.pomato.dto.request.UsersRequest;
+import com.pomato.dto.response.UsersResponse;
+import com.pomato.service.UsersService;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;

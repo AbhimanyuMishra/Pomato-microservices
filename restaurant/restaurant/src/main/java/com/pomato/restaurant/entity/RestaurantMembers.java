@@ -27,9 +27,11 @@ public class RestaurantMembers {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "membership_role", length = 30)
     private RestaurantMembershipRole membershipRole;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "membership_status", length = 30)
     private MembershipStatus membershipStatus;
 

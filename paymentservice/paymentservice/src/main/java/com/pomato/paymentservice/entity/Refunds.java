@@ -36,6 +36,7 @@ public class Refunds {
     @Column(name = "refund_reason")
     private String refundReason;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "refund_status", length = 30)
     private RefundStatus refundStatus;
 

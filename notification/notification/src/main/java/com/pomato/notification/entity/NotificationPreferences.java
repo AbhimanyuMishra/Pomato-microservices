@@ -24,9 +24,11 @@ public class NotificationPreferences {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "channel", length = 30)
     private NotificationChannel channel;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "notification_type", length = 30)
     private NotificationType notificationType;
 

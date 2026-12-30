@@ -1,5 +1,5 @@
 package com.pomato.deliveryservice.dto.response;
-        import com.pomato.delivery.enums.AgentVerificationStatus;
+        import com.pomato.deliveryservice.enums.AgentVerificationStatus;
 import com.pomato.deliveryservice.enums.DeliveryDocumentType;
 import java.time.Instant;
 import java.time.LocalDate;

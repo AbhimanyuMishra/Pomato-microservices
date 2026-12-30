@@ -41,6 +41,7 @@ public class RestaurantReviews {
     @Column(name = "review_description")
     private String reviewDescription;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "review_status", length = 30)
     private ReviewStatus reviewStatus;
 

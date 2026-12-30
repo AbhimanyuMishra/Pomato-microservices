@@ -35,6 +35,7 @@ public class UserSessions {
     @Column(name = "user_agent")
     private String userAgent;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "session_status", length = 30)
     private SessionStatus sessionStatus;
 

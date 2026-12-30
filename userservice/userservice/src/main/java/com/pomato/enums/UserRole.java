@@ -1,4 +1,4 @@
-package com.pomato.userservice.enums;
+package com.pomato.enums;
 
 public enum UserRole {
     CUSTOMER,

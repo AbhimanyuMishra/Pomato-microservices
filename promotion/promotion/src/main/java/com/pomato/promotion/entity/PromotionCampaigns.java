@@ -28,9 +28,11 @@ public class PromotionCampaigns {
     @Column(name = "description")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "campaign_type", length = 50)
     private CampaignType campaignType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "campaign_status", length = 30)
     private CampaignStatus campaignStatus;
 

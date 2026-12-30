@@ -23,6 +23,7 @@ public class PromotionTargets {
     @Column(name = "campaign_id")
     private UUID campaignId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "target_type", length = 30)
     private PromotionTargetType targetType;
 

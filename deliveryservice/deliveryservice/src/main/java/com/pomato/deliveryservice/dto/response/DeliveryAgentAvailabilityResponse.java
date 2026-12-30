@@ -1,5 +1,5 @@
 package com.pomato.deliveryservice.dto.response;
-        import com.pomato.delivery.enums.AgentAvailabilityStatus;
+        import com.pomato.deliveryservice.enums.AgentAvailabilityStatus;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;

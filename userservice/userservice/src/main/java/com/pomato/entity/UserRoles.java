@@ -1,10 +1,13 @@
-package com.pomato.userservice.entity;
+package com.pomato.entity;
 
-import com.pomato.userservice.enums.UserRole;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import lombok.*;
+
 import java.time.Instant;
 import java.util.UUID;
-import lombok.*;
 
 @Entity
 @Table(name = "user_roles")

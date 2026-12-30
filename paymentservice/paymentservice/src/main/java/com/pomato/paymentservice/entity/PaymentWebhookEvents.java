@@ -39,6 +39,7 @@ public class PaymentWebhookEvents {
     @Column(name = "signature_verified")
     private Boolean signatureVerified;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "processing_status", length = 30)
     private WebhookProcessingStatus processingStatus;
 

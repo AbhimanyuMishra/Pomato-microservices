@@ -1,11 +1,12 @@
-package com.pomato.userservice.entity;
+package com.pomato.entity;
 
-import com.pomato.userservice.enums.GrantStatus;
-import com.pomato.userservice.enums.UserRole;
+import com.pomato.enums.GrantStatus;
+import com.pomato.enums.UserRole;
 import jakarta.persistence.*;
+import lombok.*;
+
 import java.time.Instant;
 import java.util.UUID;
-import lombok.*;
 
 @Entity
 @Table(name = "user_role_grants")
@@ -24,9 +25,11 @@ public class UserRoleGrants {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "role", length = 30)
     private UserRole role;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "grant_status", length = 30)
     private GrantStatus grantStatus;
 

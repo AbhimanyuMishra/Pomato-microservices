@@ -26,6 +26,7 @@ public class AddressUsageHistory {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "usage_type", length = 30)
     private AddressUsageType usageType;
 

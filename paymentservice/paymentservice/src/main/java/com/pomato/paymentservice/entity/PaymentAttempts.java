@@ -32,6 +32,7 @@ public class PaymentAttempts {
     @Column(name = "attempt_number")
     private Integer attemptNumber;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "attempt_status", length = 30)
     private PaymentAttemptStatus attemptStatus;
 

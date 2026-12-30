@@ -46,9 +46,11 @@ public class Restaurants {
     @Column(name = "cuisine_description")
     private String cuisineDescription;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "approval_status", length = 30)
     private RestaurantApprovalStatus approvalStatus;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "operational_status", length = 30)
     private RestaurantOperationalStatus operationalStatus;
 

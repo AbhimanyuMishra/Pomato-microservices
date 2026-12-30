@@ -1,6 +1,6 @@
-package com.pomato.userservice.entity;
+package com.pomato.entity;
 
-import com.pomato.userservice.enums.UserRole;
+import com.pomato.enums.UserRole;
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.UUID;

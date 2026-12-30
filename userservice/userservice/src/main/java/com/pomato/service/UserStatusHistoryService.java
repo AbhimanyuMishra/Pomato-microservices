@@ -1,9 +1,9 @@
-package com.pomato.userservice.service;
+package com.pomato.service;
 
-import com.pomato.userservice.entity.UserStatusHistory;
-import com.pomato.userservice.dto.request.UserStatusHistoryRequest;
-import com.pomato.userservice.dto.response.UserStatusHistoryResponse;
-import com.pomato.userservice.repository.UserStatusHistoryRepository;
+import com.pomato.entity.UserStatusHistory;
+import com.pomato.dto.request.UserStatusHistoryRequest;
+import com.pomato.dto.response.UserStatusHistoryResponse;
+import com.pomato.repository.UserStatusHistoryRepository;
 import java.util.List;
 import java.util.UUID;
 import java.util.NoSuchElementException;

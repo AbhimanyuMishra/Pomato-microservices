@@ -24,6 +24,7 @@ public class DeliveryAgentAvailability {
     @Column(name = "agent_id")
     private UUID agentId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "availability_status", length = 30)
     private AgentAvailabilityStatus availabilityStatus;
 

@@ -1,5 +1,5 @@
 package com.pomato.paymentservice.dto.response;
-        import com.pomato.payment.enums.RefundStatus;
+        import com.pomato.paymentservice.enums.RefundStatus;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;

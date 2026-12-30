@@ -33,6 +33,7 @@ public class OrderCancellations {
     @Column(name = "cancellation_description")
     private String cancellationDescription;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "cancellation_status", length = 30)
     private CancellationStatus cancellationStatus;
 

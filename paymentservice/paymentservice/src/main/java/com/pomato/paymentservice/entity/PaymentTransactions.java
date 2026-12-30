@@ -25,6 +25,7 @@ public class PaymentTransactions {
     @Column(name = "payment_id")
     private UUID paymentId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "transaction_type", length = 30)
     private TransactionType transactionType;
 
@@ -34,6 +35,7 @@ public class PaymentTransactions {
     @Column(name = "currency", length = 3)
     private String currency;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "transaction_status", length = 30)
     private TransactionStatus transactionStatus;
 

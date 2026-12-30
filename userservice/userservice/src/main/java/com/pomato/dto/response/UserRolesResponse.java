@@ -1,5 +1,5 @@
-package com.pomato.userservice.dto.response;
-        import com.pomato.user.entity.UserRoleId;
+package com.pomato.dto.response;
+        import com.pomato.entity.UserRoleId;
 import java.time.Instant;
 import java.util.UUID;
         public record UserRolesResponse(

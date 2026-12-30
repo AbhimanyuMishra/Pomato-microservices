@@ -24,9 +24,11 @@ public class LoginHistory {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "login_method", length = 30)
     private LoginMethod loginMethod;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "login_status", length = 30)
     private LoginStatus loginStatus;
 

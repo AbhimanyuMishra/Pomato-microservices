@@ -1,5 +1,5 @@
 package com.pomato.addressservice.dto.request;
-        import com.pomato.address.enums.AddressStatus;
+        import com.pomato.addressservice.enums.AddressStatus;
 import com.pomato.addressservice.enums.AddressType;
 import java.math.BigDecimal;
 import java.util.UUID;

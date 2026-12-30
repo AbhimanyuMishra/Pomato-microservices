@@ -1,10 +1,10 @@
-package com.pomato.webconfigserver;
+package com.pomato;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class WebConfigServerApplicationTests {
+class UserserviceApplicationTests {
 
 	@Test
 	void contextLoads() {

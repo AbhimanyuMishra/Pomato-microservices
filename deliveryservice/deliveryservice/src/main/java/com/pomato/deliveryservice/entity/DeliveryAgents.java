@@ -27,6 +27,7 @@ public class DeliveryAgents {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "vehicle_type", length = 30)
     private VehicleType vehicleType;
 
@@ -36,12 +37,15 @@ public class DeliveryAgents {
     @Column(name = "driving_license_number", length = 100)
     private String drivingLicenseNumber;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "verification_status", length = 30)
     private AgentVerificationStatus verificationStatus;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "availability_status", length = 30)
     private AgentAvailabilityStatus availabilityStatus;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "onboarding_status", length = 30)
     private AgentOnboardingStatus onboardingStatus;
 

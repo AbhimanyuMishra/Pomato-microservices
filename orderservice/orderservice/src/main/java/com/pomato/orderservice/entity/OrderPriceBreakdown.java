@@ -23,6 +23,7 @@ public class OrderPriceBreakdown {
     @Column(name = "order_id")
     private UUID orderId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "charge_type", length = 40)
     private OrderChargeType chargeType;
 

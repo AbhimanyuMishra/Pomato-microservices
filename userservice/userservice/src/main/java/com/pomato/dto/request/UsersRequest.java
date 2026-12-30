@@ -1,6 +1,6 @@
-package com.pomato.userservice.dto.request;
-        import com.pomato.user.enums.AccountStatus;
-import com.pomato.userservice.enums.Gender;
+package com.pomato.dto.request;
+        import com.pomato.enums.AccountStatus;
+import com.pomato.enums.Gender;
 import java.time.LocalDate;
         public record UsersRequest(
             String firstName,

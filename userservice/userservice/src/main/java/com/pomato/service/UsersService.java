@@ -1,12 +1,11 @@
-package com.pomato.userservice.service;
+package com.pomato.service;
 
-import com.pomato.userservice.entity.Users;
-import com.pomato.userservice.dto.request.UsersRequest;
-import com.pomato.userservice.dto.response.UsersResponse;
-import com.pomato.userservice.repository.UsersRepository;
+import com.pomato.entity.Users;
+import com.pomato.dto.request.UsersRequest;
+import com.pomato.dto.response.UsersResponse;
+import com.pomato.repository.UsersRepository;
 import java.util.List;
 import java.util.UUID;
-import java.time.Instant;
 import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

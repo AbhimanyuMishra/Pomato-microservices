@@ -32,6 +32,7 @@ public class UserCredentials {
     @Column(name = "password_hash", length = 255)
     private String passwordHash;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "credential_status", length = 30)
     private CredentialStatus credentialStatus;
 

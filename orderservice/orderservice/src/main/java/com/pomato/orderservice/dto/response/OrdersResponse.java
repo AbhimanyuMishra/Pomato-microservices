@@ -1,5 +1,5 @@
 package com.pomato.orderservice.dto.response;
-        import com.pomato.order.enums.OrderStatus;
+        import com.pomato.orderservice.enums.OrderStatus;
 import com.pomato.orderservice.enums.OrderType;
 import java.math.BigDecimal;
 import java.time.Instant;

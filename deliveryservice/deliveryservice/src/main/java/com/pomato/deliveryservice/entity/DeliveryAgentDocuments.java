@@ -25,6 +25,7 @@ public class DeliveryAgentDocuments {
     @Column(name = "agent_id")
     private UUID agentId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "document_type", length = 50)
     private DeliveryDocumentType documentType;
 
@@ -34,6 +35,7 @@ public class DeliveryAgentDocuments {
     @Column(name = "document_url")
     private String documentUrl;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "verification_status", length = 30)
     private AgentVerificationStatus verificationStatus;
 

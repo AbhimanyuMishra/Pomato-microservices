@@ -26,6 +26,7 @@ public class DeliveryAssignments {
     @Column(name = "agent_id")
     private UUID agentId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "assignment_status", length = 30)
     private AssignmentStatus assignmentStatus;
 

@@ -29,6 +29,7 @@ public class NotificationDeliveryLogs {
     @Column(name = "provider_message_id", length = 255)
     private String providerMessageId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "delivery_status", length = 30)
     private DeliveryLogStatus deliveryStatus;
 

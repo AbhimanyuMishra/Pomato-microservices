@@ -41,15 +41,18 @@ public class MenuItems {
     @Column(name = "currency", length = 3)
     private String currency;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "food_type", length = 30)
     private FoodType foodType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "spice_level", length = 30)
     private SpiceLevel spiceLevel;
 
     @Column(name = "preparation_time_minutes")
     private Integer preparationTimeMinutes;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "item_status", length = 30)
     private ItemStatus itemStatus;
 

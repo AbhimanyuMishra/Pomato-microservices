@@ -1,9 +1,9 @@
-package com.pomato.userservice.service;
+package com.pomato.service;
 
-import com.pomato.userservice.entity.UserRoleGrants;
-import com.pomato.userservice.dto.request.UserRoleGrantsRequest;
-import com.pomato.userservice.dto.response.UserRoleGrantsResponse;
-import com.pomato.userservice.repository.UserRoleGrantsRepository;
+import com.pomato.entity.UserRoleGrants;
+import com.pomato.dto.request.UserRoleGrantsRequest;
+import com.pomato.dto.response.UserRoleGrantsResponse;
+import com.pomato.repository.UserRoleGrantsRepository;
 import java.util.List;
 import java.util.UUID;
 import java.util.NoSuchElementException;

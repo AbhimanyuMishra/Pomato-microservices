@@ -24,9 +24,11 @@ public class NotificationTemplates {
     @Column(name = "template_name", length = 150)
     private String templateName;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "notification_type", length = 30)
     private NotificationType notificationType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "channel", length = 30)
     private NotificationChannel channel;
 

@@ -25,9 +25,11 @@ public class Notifications {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "notification_type", length = 30)
     private NotificationType notificationType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "channel", length = 30)
     private NotificationChannel channel;
 
@@ -43,6 +45,7 @@ public class Notifications {
     @Column(name = "reference_type", length = 50)
     private String referenceType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "notification_status", length = 30)
     private NotificationStatus notificationStatus;
 

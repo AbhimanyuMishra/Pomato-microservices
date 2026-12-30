@@ -1,5 +1,5 @@
 package com.pomato.orderservice.dto.response;
-        import com.pomato.order.enums.OrderChargeType;
+        import com.pomato.orderservice.enums.OrderChargeType;
 import java.math.BigDecimal;
 import java.util.UUID;
         public record OrderPriceBreakdownResponse(

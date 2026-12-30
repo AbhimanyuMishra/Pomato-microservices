@@ -28,6 +28,7 @@ public class RestaurantDocuments {
     @Column(name = "branch_id")
     private UUID branchId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "document_type", length = 50)
     private DocumentType documentType;
 
@@ -37,6 +38,7 @@ public class RestaurantDocuments {
     @Column(name = "document_url")
     private String documentUrl;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "verification_status", length = 30)
     private DocumentVerificationStatus verificationStatus;
 

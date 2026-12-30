@@ -26,6 +26,7 @@ public class UserAddresses {
     @Column(name = "user_id")
     private UUID userId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "address_type", length = 30)
     private AddressType addressType;
 
@@ -71,6 +72,7 @@ public class UserAddresses {
     @Column(name = "is_default")
     private Boolean isDefault;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "address_status", length = 30)
     private AddressStatus addressStatus;
 

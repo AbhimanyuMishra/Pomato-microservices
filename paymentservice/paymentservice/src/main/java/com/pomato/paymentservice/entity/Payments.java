@@ -35,12 +35,15 @@ public class Payments {
     @Column(name = "currency", length = 3)
     private String currency;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "payment_method", length = 40)
     private PaymentMethod paymentMethod;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "payment_provider", length = 50)
     private PaymentProvider paymentProvider;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "payment_status", length = 40)
     private PaymentStatus paymentStatus;
 

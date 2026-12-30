@@ -1,6 +1,6 @@
-package com.pomato.userservice.entity;
+package com.pomato.entity;
 
-import com.pomato.userservice.enums.VegetarianPreference;
+import com.pomato.enums.VegetarianPreference;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
@@ -29,6 +29,7 @@ public class UserPreferences {
     @Column(name = "preferred_currency", length = 3)
     private String preferredCurrency;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "vegetarian_preference", length = 30)
     private VegetarianPreference vegetarianPreference;
 

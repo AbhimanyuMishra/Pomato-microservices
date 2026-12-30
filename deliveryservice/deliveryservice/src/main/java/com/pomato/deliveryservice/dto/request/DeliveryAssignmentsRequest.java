@@ -1,5 +1,5 @@
 package com.pomato.deliveryservice.dto.request;
-        import com.pomato.delivery.enums.AssignmentStatus;
+        import com.pomato.deliveryservice.enums.AssignmentStatus;
 import java.time.Instant;
 import java.util.UUID;
         public record DeliveryAssignmentsRequest(

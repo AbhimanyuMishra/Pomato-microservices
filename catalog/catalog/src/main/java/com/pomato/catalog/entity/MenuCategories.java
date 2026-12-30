@@ -35,6 +35,7 @@ public class MenuCategories {
     @Column(name = "display_order")
     private Integer displayOrder;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "category_status", length = 30)
     private CategoryStatus categoryStatus;
 

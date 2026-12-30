@@ -1,5 +1,5 @@
 package com.pomato.orderservice.dto.response;
-        import com.pomato.order.enums.OrderStatus;
+        import com.pomato.orderservice.enums.OrderStatus;
 import java.time.Instant;
 import java.util.UUID;
         public record OrderStatusHistoryResponse(

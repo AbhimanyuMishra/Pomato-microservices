@@ -1,4 +1,4 @@
-package com.pomato.userservice.exception;
+package com.pomato.exception;
 
 import java.time.Instant;
 import java.util.Map;

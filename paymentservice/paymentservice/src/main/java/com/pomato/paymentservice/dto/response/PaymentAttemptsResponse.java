@@ -1,5 +1,5 @@
 package com.pomato.paymentservice.dto.response;
-        import com.pomato.payment.enums.PaymentAttemptStatus;
+        import com.pomato.paymentservice.enums.PaymentAttemptStatus;
 import java.time.Instant;
 import java.util.UUID;
         public record PaymentAttemptsResponse(

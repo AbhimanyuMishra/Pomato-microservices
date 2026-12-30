@@ -29,6 +29,7 @@ public class Menus {
     @Column(name = "description")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "menu_status", length = 30)
     private MenuStatus menuStatus;
 

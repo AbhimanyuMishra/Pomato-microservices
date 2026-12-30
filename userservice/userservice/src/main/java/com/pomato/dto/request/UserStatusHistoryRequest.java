@@ -1,5 +1,5 @@
-package com.pomato.userservice.dto.request;
-        import com.pomato.user.enums.AccountStatus;
+package com.pomato.dto.request;
+        import com.pomato.enums.AccountStatus;
 import java.time.Instant;
 import java.util.UUID;
         public record UserStatusHistoryRequest(

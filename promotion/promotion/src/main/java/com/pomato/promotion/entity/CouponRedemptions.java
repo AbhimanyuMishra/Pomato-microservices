@@ -33,6 +33,7 @@ public class CouponRedemptions {
     @Column(name = "discount_amount", precision = 12, scale = 2)
     private BigDecimal discountAmount;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "redemption_status", length = 30)
     private RedemptionStatus redemptionStatus;
 

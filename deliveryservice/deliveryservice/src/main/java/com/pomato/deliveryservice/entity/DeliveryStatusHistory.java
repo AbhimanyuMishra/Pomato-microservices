@@ -23,9 +23,11 @@ public class DeliveryStatusHistory {
     @Column(name = "assignment_id")
     private UUID assignmentId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "previous_status", length = 40)
     private AssignmentStatus previousStatus;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "new_status", length = 40)
     private AssignmentStatus newStatus;
 

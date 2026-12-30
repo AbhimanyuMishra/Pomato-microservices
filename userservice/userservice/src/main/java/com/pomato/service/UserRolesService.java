@@ -1,9 +1,10 @@
-package com.pomato.userservice.service;
+package com.pomato.service;
 
-import com.pomato.userservice.entity.UserRoles;
-import com.pomato.userservice.dto.request.UserRolesRequest;
-import com.pomato.userservice.dto.response.UserRolesResponse;
-import com.pomato.userservice.repository.UserRolesRepository;
+import com.pomato.entity.UserRoles;
+import com.pomato.entity.UserRoleId;
+import com.pomato.dto.request.UserRolesRequest;
+import com.pomato.dto.response.UserRolesResponse;
+import com.pomato.repository.UserRolesRepository;
 import java.util.List;
 import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;

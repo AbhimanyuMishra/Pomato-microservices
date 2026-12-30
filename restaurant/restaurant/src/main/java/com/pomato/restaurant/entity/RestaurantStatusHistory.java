@@ -23,9 +23,11 @@ public class RestaurantStatusHistory {
     @Column(name = "restaurant_id")
     private UUID restaurantId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "previous_status", length = 30)
     private RestaurantOperationalStatus previousStatus;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "new_status", length = 30)
     private RestaurantOperationalStatus newStatus;
 

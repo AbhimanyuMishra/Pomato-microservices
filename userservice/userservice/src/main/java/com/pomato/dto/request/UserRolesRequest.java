@@ -1,5 +1,5 @@
-package com.pomato.userservice.dto.request;
-        import com.pomato.user.entity.UserRoleId;
+package com.pomato.dto.request;
+        import com.pomato.entity.UserRoleId;
 import java.util.UUID;
         public record UserRolesRequest(
             UserRoleId id,

@@ -23,6 +23,7 @@ public class RestaurantOpeningHours {
     @Column(name = "branch_id")
     private UUID branchId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "day_of_week", length = 15)
     private DayOfWeek dayOfWeek;
 

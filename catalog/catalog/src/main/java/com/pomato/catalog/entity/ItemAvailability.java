@@ -32,6 +32,7 @@ public class ItemAvailability {
     @Column(name = "available_quantity")
     private Integer availableQuantity;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "availability_status", length = 30)
     private AvailabilityStatus availabilityStatus;
 

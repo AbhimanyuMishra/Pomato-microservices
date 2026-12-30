@@ -1,12 +1,11 @@
-package com.pomato.userservice.service;
+package com.pomato.service;
 
-import com.pomato.userservice.entity.UserPreferences;
-import com.pomato.userservice.dto.request.UserPreferencesRequest;
-import com.pomato.userservice.dto.response.UserPreferencesResponse;
-import com.pomato.userservice.repository.UserPreferencesRepository;
+import com.pomato.entity.UserPreferences;
+import com.pomato.dto.request.UserPreferencesRequest;
+import com.pomato.dto.response.UserPreferencesResponse;
+import com.pomato.repository.UserPreferencesRepository;
 import java.util.List;
 import java.util.UUID;
-import java.time.Instant;
 import java.util.NoSuchElementException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

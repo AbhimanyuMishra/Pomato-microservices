@@ -26,6 +26,7 @@ public class ReviewModeration {
     @Column(name = "moderator_id")
     private UUID moderatorId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "moderation_status", length = 30)
     private ModerationStatus moderationStatus;
 

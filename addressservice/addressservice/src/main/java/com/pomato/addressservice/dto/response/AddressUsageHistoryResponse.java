@@ -1,5 +1,5 @@
 package com.pomato.addressservice.dto.response;
-        import com.pomato.address.enums.AddressUsageType;
+        import com.pomato.addressservice.enums.AddressUsageType;
 import java.time.Instant;
 import java.util.UUID;
         public record AddressUsageHistoryResponse(

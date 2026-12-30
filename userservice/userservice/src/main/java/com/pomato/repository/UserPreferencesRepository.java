@@ -1,4 +1,6 @@
-package com.pomato.userservice.repository;
-import com.pomato.userservice.entity.UserPreferences;
+package com.pomato.repository;
+
+import java.util.UUID;
+import com.pomato.entity.UserPreferences;
 import org.springframework.data.jpa.repository.JpaRepository;
 public interface UserPreferencesRepository extends JpaRepository<UserPreferences, UUID> {}

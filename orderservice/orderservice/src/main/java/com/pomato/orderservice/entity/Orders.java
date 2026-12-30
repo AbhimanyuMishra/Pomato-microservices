@@ -37,9 +37,11 @@ public class Orders {
     @Column(name = "address_id")
     private UUID addressId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "order_type", length = 30)
     private OrderType orderType;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "order_status", length = 40)
     private OrderStatus orderStatus;
 

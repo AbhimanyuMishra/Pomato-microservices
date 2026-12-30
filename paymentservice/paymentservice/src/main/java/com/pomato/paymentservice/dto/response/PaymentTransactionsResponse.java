@@ -1,5 +1,5 @@
 package com.pomato.paymentservice.dto.response;
-        import com.pomato.payment.enums.TransactionStatus;
+        import com.pomato.paymentservice.enums.TransactionStatus;
 import com.pomato.paymentservice.enums.TransactionType;
 import java.math.BigDecimal;
 import java.time.Instant;

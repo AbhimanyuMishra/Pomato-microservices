@@ -1,5 +1,5 @@
 package com.pomato.paymentservice.dto.request;
-        import com.pomato.payment.enums.PaymentMethod;
+        import com.pomato.paymentservice.enums.PaymentMethod;
 import com.pomato.paymentservice.enums.PaymentProvider;
 import com.pomato.paymentservice.enums.PaymentStatus;
 import java.math.BigDecimal;

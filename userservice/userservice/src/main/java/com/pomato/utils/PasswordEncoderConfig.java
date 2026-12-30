@@ -1,4 +1,4 @@
-package com.pomato.userservice.utils;
+package com.pomato.utils;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

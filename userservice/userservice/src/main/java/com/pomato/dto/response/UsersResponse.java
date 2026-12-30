@@ -1,6 +1,6 @@
-package com.pomato.userservice.dto.response;
-        import com.pomato.user.enums.AccountStatus;
-import com.pomato.userservice.enums.Gender;
+package com.pomato.dto.response;
+        import com.pomato.enums.AccountStatus;
+import com.pomato.enums.Gender;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;

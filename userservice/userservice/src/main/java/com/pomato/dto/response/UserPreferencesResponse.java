@@ -1,5 +1,5 @@
-package com.pomato.userservice.dto.response;
-        import com.pomato.user.enums.VegetarianPreference;
+package com.pomato.dto.response;
+        import com.pomato.enums.VegetarianPreference;
 import java.time.Instant;
 import java.util.UUID;
         public record UserPreferencesResponse(

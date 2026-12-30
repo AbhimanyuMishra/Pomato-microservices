@@ -1,5 +1,5 @@
 package com.pomato.orderservice.dto.request;
-        import com.pomato.order.enums.CancellationStatus;
+        import com.pomato.orderservice.enums.CancellationStatus;
 import java.math.BigDecimal;
 import java.util.UUID;
         public record OrderCancellationsRequest(

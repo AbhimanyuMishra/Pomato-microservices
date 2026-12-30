@@ -35,6 +35,7 @@ public class RestaurantBranches {
     @Column(name = "email", length = 255)
     private String email;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "operational_status", length = 30)
     private RestaurantOperationalStatus operationalStatus;
 

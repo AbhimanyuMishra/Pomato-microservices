@@ -1,7 +1,7 @@
-package com.pomato.userservice.entity;
+package com.pomato.entity;
 
-import com.pomato.userservice.enums.AccountStatus;
-import com.pomato.userservice.enums.Gender;
+import com.pomato.enums.AccountStatus;
+import com.pomato.enums.Gender;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -37,12 +37,14 @@ public class Users {
     @Column(name = "dob")
     private LocalDate dob;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "gender", length = 20)
     private Gender gender;
 
     @Column(name = "profile_image_url")
     private String profileImageUrl;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "account_status", length = 30)
     private AccountStatus accountStatus;
 

@@ -31,6 +31,7 @@ public class Coupons {
     @Column(name = "description")
     private String description;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "discount_type", length = 30)
     private DiscountType discountType;
 
@@ -55,6 +56,7 @@ public class Coupons {
     @Column(name = "valid_until")
     private Instant validUntil;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "coupon_status", length = 30)
     private CouponStatus couponStatus;
 

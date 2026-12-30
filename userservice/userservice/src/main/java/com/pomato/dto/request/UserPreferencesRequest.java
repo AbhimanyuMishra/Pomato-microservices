@@ -1,5 +1,5 @@
-package com.pomato.userservice.dto.request;
-        import com.pomato.user.enums.VegetarianPreference;
+package com.pomato.dto.request;
+        import com.pomato.enums.VegetarianPreference;
 import java.util.UUID;
         public record UserPreferencesRequest(
             UUID userId,

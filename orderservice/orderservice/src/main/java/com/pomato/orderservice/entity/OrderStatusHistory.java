@@ -23,9 +23,11 @@ public class OrderStatusHistory {
     @Column(name = "order_id")
     private UUID orderId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "previous_status", length = 40)
     private OrderStatus previousStatus;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "new_status", length = 40)
     private OrderStatus newStatus;
 

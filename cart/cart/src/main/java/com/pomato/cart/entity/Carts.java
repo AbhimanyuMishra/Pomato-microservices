@@ -30,6 +30,7 @@ public class Carts {
     @Column(name = "branch_id")
     private UUID branchId;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "cart_status", length = 30)
     private CartStatus cartStatus;
 
