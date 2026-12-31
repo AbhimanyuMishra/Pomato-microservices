@@ -2,9 +2,11 @@ name: pomato-apps
 
 x-app-common: &app-common
   restart: unless-stopped
+  command:
+    - --eureka.client.service-url.defaultZone=http://eureka:8761/eureka/
   environment: &common-environment
     SPRING_CONFIG_IMPORT: optional:configserver:http://webconfigserver:8080
-    EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka:8761/eureka/
+    EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka:8761/eureka/
     SPRING_JPA_PROPERTIES_HIBERNATE_JDBC_TIME_ZONE: UTC
   depends_on:
     webconfigserver:
