@@ -30,12 +30,20 @@ jobs:
           --health-timeout 3s
           --health-retries 20
     env:
+      SPRING_CLOUD_CONFIG_ENABLED: 'false'
       SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/pomato_ci
       SPRING_DATASOURCE_USERNAME: pomato_ci
       SPRING_DATASOURCE_PASSWORD: pomato_ci
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
-      MAVEN_OPTS: -Duser.timezone=UTC
+      JAVA_TOOL_OPTIONS: >-
+        -Duser.timezone=UTC
+        -Dspring.datasource.url=jdbc:postgresql://localhost:5432/pomato_ci
+        -Dspring.datasource.username=pomato_ci
+        -Dspring.datasource.password=pomato_ci
+        -Dspring.datasource.driver-class-name=org.postgresql.Driver
+        -Dspring.jpa.hibernate.ddl-auto=update
+        -Dspring.cloud.config.enabled=false
       GIT_REPO: https://github.com/${{ github.repository }}.git
       GIT_USER: github-actions[bot]
       GIT_TOKEN: ${{ secrets.GITHUB_TOKEN }}
