@@ -1,0 +1,104 @@
+
+name: Pomato CI-CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+
+  build-and-publish:
+
+    name: Build and Publish Pomato Images
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # 1. Checkout source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Configure Java 21 and Maven cache
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # 3. Build and test all Maven modules
+      - name: Build Maven Project
+        run: mvn -B -ntp clean verify
+
+      # 4. Configure Docker Buildx
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # 5. Authenticate with GitHub Container Registry
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 6. Build and publish all application images
+      - name: Build and Push Docker Images
+        shell: bash
+        run: |
+
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+
+          SERVICES=(
+            "addressservice:addressservice/addressservice"
+            "cart:cart/cart"
+            "catalog:catalog/catalog"
+            "deliveryservice:deliveryservice/deliveryservice"
+            "eureka:Eureka/Eureka"
+            "identity:identity/identity"
+            "notification:notification/notification"
+            "orderservice:orderservice/orderservice"
+            "paymentservice:paymentservice/paymentservice"
+            "promotion:promotion/promotion"
+            "restaurant:restaurant/restaurant"
+            "review:review/review"
+            "userservice:userservice/userservice"
+            "webconfigserver:WebConfigServer/WebConfigServer"
+          )
+
+          for SERVICE_ENTRY in "${SERVICES[@]}"; do
+
+            SERVICE="${SERVICE_ENTRY%%:*}"
+            CONTEXT="${SERVICE_ENTRY#*:}"
+
+            IMAGE="ghcr.io/${OWNER}/pomato-${SERVICE}"
+
+            echo "Building ${IMAGE}"
+
+            TAG_ARGS=(
+              --tag "${IMAGE}:${GITHUB_SHA}"
+            )
+
+            if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+              TAG_ARGS+=(
+                --tag "${IMAGE}:latest"
+              )
+            fi
+
+            docker buildx build \
+              --file "${CONTEXT}/Dockerfile" \
+              "${TAG_ARGS[@]}" \
+              --push \
+              "${CONTEXT}"
+
+          done
+
+          echo "All Pomato images published successfully!"

@@ -1,10 +1,11 @@
 package com.pomato.restaurant.entity;
 
-import com.pomato.restaurant.enums.DayOfWeek;
 import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.util.UUID;
-import lombok.*;
 
 @Entity
 @Table(name = "restaurant_opening_hours")
@@ -24,7 +25,7 @@ public class RestaurantOpeningHours {
     private UUID branchId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "day_of_week", length = 15)
+    @Column(nullable = false)
     private DayOfWeek dayOfWeek;
 
     @Column(name = "opening_time")

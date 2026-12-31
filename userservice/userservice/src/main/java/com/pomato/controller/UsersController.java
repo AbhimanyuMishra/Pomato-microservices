@@ -2,19 +2,20 @@ package com.pomato.controller;
 
 import com.pomato.dto.request.UsersRequest;
 import com.pomato.dto.response.UsersResponse;
-import com.pomato.service.UsersService;
-import java.util.List;
-import java.util.UUID;
+import com.pomato.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.UUID;
+
 @RestController
 @RequestMapping("/api/v1/users")
 public class UsersController {
-    private final UsersService service;
+    private final UserService service;
 
-    public UsersController(UsersService service) {
+    public UsersController(UserService service) {
         this.service = service;
     }
 
