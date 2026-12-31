@@ -1,0 +1,14 @@
+.git
+.git/**
+**/.git
+**/.git/**
+.idea
+**/.idea
+.run
+**/*.iml
+.env
+**/.env
+**/target
+**/target/**
+loki
+PostressSql

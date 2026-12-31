@@ -1,0 +1,146 @@
+name: pomato-apps
+
+x-app-common: &app-common
+  restart: unless-stopped
+  environment: &common-environment
+    SPRING_CONFIG_IMPORT: optional:configserver:http://webconfigserver:8080
+    EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE: http://eureka:8761/eureka/
+    SPRING_JPA_PROPERTIES_HIBERNATE_JDBC_TIME_ZONE: UTC
+  depends_on:
+    webconfigserver:
+      condition: service_started
+    eureka:
+      condition: service_started
+
+services:
+  webconfigserver:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-webconfigserver:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+
+  eureka:
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-eureka:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    ports:
+      - "8761:8761"
+    environment:
+      SPRING_CONFIG_IMPORT: optional:configserver:http://webconfigserver:8080
+      EUREKA_INSTANCE_HOSTNAME: eureka
+    depends_on:
+      webconfigserver:
+        condition: service_started
+
+  addressservice:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-addressservice:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5434/${ADDRESS_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${ADDRESS_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${ADDRESS_DB_PASSWORD}
+
+  cart:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-cart:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5442/${CART_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${CART_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${CART_DB_PASSWORD}
+
+  catalog:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-catalog:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5436/${CATALOG_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${CATALOG_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${CATALOG_DB_PASSWORD}
+
+  deliveryservice:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-deliveryservice:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5439/${DELIVERY_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${DELIVERY_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${DELIVERY_DB_PASSWORD}
+
+  identity:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-identity:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5443/${IDENTITY_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${IDENTITY_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${IDENTITY_DB_PASSWORD}
+
+  notification:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-notification:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5440/${NOTIFICATION_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${NOTIFICATION_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+
+  orderservice:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-orderservice:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5437/${ORDER_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${ORDER_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${ORDER_DB_PASSWORD}
+
+  paymentservice:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-paymentservice:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5438/${PAYMENT_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${PAYMENT_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${PAYMENT_DB_PASSWORD}
+
+  promotion:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-promotion:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5444/${PROMOTION_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${PROMOTION_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${PROMOTION_DB_PASSWORD}
+
+  restaurant:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-restaurant:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5435/${RESTAURANT_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${RESTAURANT_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${RESTAURANT_DB_PASSWORD}
+
+  review:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-review:${IMAGE_TAG:-latest}
+    environment:
+      <<: *common-environment
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5441/${REVIEW_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${REVIEW_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${REVIEW_DB_PASSWORD}
+
+  userservice:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-userservice:${IMAGE_TAG:-latest}
+    ports:
+      - "9091:9091"
+    environment:
+      <<: *common-environment
+      SERVER_PORT: "9091"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5433/${USER_DB_NAME}
+      SPRING_DATASOURCE_USERNAME: ${USER_DB_USER}
+      SPRING_DATASOURCE_PASSWORD: ${USER_DB_PASSWORD}
+

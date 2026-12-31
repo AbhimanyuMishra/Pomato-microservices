@@ -1,0 +1,12 @@
+.git
+.idea
+.env
+*.iml
+*.log
+target/classes
+target/test-classes
+target/generated-sources
+target/generated-test-sources
+target/maven-status
+target/surefire-reports
+target/*.jar.original

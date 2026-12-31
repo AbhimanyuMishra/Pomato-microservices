@@ -1,29 +1,9 @@
-# Default ignored files
-/shelf/
-/workspace.xml
-# Markdown personal settings
-/markdown.xml
-# Editor-based HTTP Client requests
-/httpRequests/
-# Ignored default folder with query files
-/queries/
-# Datasource local storage ignored files
-/dataSources/
-/dataSources.local.xml
-# IntelliJ
-.idea/
-*.iml
-
-# Maven output
-**/target/
-
-# Environment files and secrets
 .env
-.env.*
-!.env.example
 **/.env
-**/.env.*
-!**/.env.example
-
-# Loki generated data
-loki/.data/
+**/target/
+.idea/
+**/.idea/
+.run/
+**/*.iml
+*.log
+**/logs/

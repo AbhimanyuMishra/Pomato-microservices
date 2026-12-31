@@ -1,21 +1,233 @@
+name: pomato
+
 services:
-  postgres:
+  postgres-user:
     image: postgres:18
-    container_name: pomato-postgres
+    container_name: pomato-postgres-user
     restart: unless-stopped
     environment:
-      POSTGRES_DB: pomato_users
-      POSTGRES_USER: ${DB_USERNAME:-pomato_user}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set}
+      POSTGRES_DB: ${USER_DB_NAME}
+      POSTGRES_USER: ${USER_DB_USER}
+      POSTGRES_PASSWORD: ${USER_DB_PASSWORD}
     ports:
       - "5433:5432"
     volumes:
-      - pomato_postgres_data:/var/lib/postgresql
+      - user_postgres_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
-      interval: 5s
-      timeout: 3s
-      retries: 10
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-address:
+    image: postgres:18
+    container_name: pomato-postgres-address
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ADDRESS_DB_NAME}
+      POSTGRES_USER: ${ADDRESS_DB_USER}
+      POSTGRES_PASSWORD: ${ADDRESS_DB_PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - address_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-restaurant:
+    image: postgres:18
+    container_name: pomato-postgres-restaurant
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${RESTAURANT_DB_NAME}
+      POSTGRES_USER: ${RESTAURANT_DB_USER}
+      POSTGRES_PASSWORD: ${RESTAURANT_DB_PASSWORD}
+    ports:
+      - "5435:5432"
+    volumes:
+      - restaurant_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-catalog:
+    image: postgres:18
+    container_name: pomato-postgres-catalog
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CATALOG_DB_NAME}
+      POSTGRES_USER: ${CATALOG_DB_USER}
+      POSTGRES_PASSWORD: ${CATALOG_DB_PASSWORD}
+    ports:
+      - "5436:5432"
+    volumes:
+      - catalog_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-order:
+    image: postgres:18
+    container_name: pomato-postgres-order
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${ORDER_DB_NAME}
+      POSTGRES_USER: ${ORDER_DB_USER}
+      POSTGRES_PASSWORD: ${ORDER_DB_PASSWORD}
+    ports:
+      - "5437:5432"
+    volumes:
+      - order_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-payment:
+    image: postgres:18
+    container_name: pomato-postgres-payment
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PAYMENT_DB_NAME}
+      POSTGRES_USER: ${PAYMENT_DB_USER}
+      POSTGRES_PASSWORD: ${PAYMENT_DB_PASSWORD}
+    ports:
+      - "5438:5432"
+    volumes:
+      - payment_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-delivery:
+    image: postgres:18
+    container_name: pomato-postgres-delivery
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DELIVERY_DB_NAME}
+      POSTGRES_USER: ${DELIVERY_DB_USER}
+      POSTGRES_PASSWORD: ${DELIVERY_DB_PASSWORD}
+    ports:
+      - "5439:5432"
+    volumes:
+      - delivery_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-notification:
+    image: postgres:18
+    container_name: pomato-postgres-notification
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${NOTIFICATION_DB_NAME}
+      POSTGRES_USER: ${NOTIFICATION_DB_USER}
+      POSTGRES_PASSWORD: ${NOTIFICATION_DB_PASSWORD}
+    ports:
+      - "5440:5432"
+    volumes:
+      - notification_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-review:
+    image: postgres:18
+    container_name: pomato-postgres-review
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${REVIEW_DB_NAME}
+      POSTGRES_USER: ${REVIEW_DB_USER}
+      POSTGRES_PASSWORD: ${REVIEW_DB_PASSWORD}
+    ports:
+      - "5441:5432"
+    volumes:
+      - review_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-cart:
+    image: postgres:18
+    container_name: pomato-postgres-cart
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CART_DB_NAME}
+      POSTGRES_USER: ${CART_DB_USER}
+      POSTGRES_PASSWORD: ${CART_DB_PASSWORD}
+    ports:
+      - "5442:5432"
+    volumes:
+      - cart_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-identity:
+    image: postgres:18
+    container_name: pomato-postgres-identity
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${IDENTITY_DB_NAME}
+      POSTGRES_USER: ${IDENTITY_DB_USER}
+      POSTGRES_PASSWORD: ${IDENTITY_DB_PASSWORD}
+    ports:
+      - "5443:5432"
+    volumes:
+      - identity_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-promotion:
+    image: postgres:18
+    container_name: pomato-postgres-promotion
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PROMOTION_DB_NAME}
+      POSTGRES_USER: ${PROMOTION_DB_USER}
+      POSTGRES_PASSWORD: ${PROMOTION_DB_PASSWORD}
+    ports:
+      - "5444:5432"
+    volumes:
+      - promotion_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
 
 volumes:
-  pomato_postgres_data:
+  user_postgres_data:
+  address_postgres_data:
+  restaurant_postgres_data:
+  catalog_postgres_data:
+  order_postgres_data:
+  payment_postgres_data:
+  delivery_postgres_data:
+  notification_postgres_data:
+  review_postgres_data:
+  cart_postgres_data:
+  identity_postgres_data:
+  promotion_postgres_data:
