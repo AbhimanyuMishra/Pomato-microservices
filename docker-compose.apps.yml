@@ -25,7 +25,7 @@ services:
     image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-eureka:${IMAGE_TAG:-latest}
     restart: unless-stopped
     ports:
-      - "8761:8761"
+      - "${EUREKA_HOST_PORT:-8762}:8761"
     environment:
       SPRING_CONFIG_IMPORT: optional:configserver:http://webconfigserver:8080
       EUREKA_INSTANCE_HOSTNAME: eureka
