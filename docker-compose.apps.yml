@@ -20,6 +20,10 @@ services:
       - "${WEB_CONFIG_HOST_PORT:-8081}:8080"
     env_file:
       - .env
+    environment:
+      SPRING_CLOUD_CONFIG_SERVER_GIT_URI: https://github.com/${git_user}/Pomato-Web-Config-server.git
+      SPRING_CLOUD_CONFIG_SERVER_GIT_USERNAME: ${git_user}
+      SPRING_CLOUD_CONFIG_SERVER_GIT_PASSWORD: ${git_token}
 
   eureka:
     image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-eureka:${IMAGE_TAG:-latest}
