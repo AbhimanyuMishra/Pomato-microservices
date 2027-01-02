@@ -97,6 +97,7 @@ jobs:
           set -euo pipefail
           owner="${GITHUB_REPOSITORY_OWNER,,}"
           services=(
+            "apigateway:Apigateway/Apigateway"
             "addressservice:addressservice/addressservice"
             "cart:cart/cart"
             "catalog:catalog/catalog"

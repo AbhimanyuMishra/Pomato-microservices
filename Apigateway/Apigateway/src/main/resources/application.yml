@@ -1,0 +1,95 @@
+spring:
+  application:
+    name: apigateway
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:7070}
+  main:
+    web-application-type: reactive
+  cloud:
+    config:
+      name: apigateway
+      profile: default
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: addressservice
+              uri: lb://addressservice
+              predicates:
+                - Path=/api/v1/user-addresses/**
+
+            - id: cart
+              uri: lb://cart
+              predicates:
+                - Path=/api/v1/carts/**
+
+            - id: catalog
+              uri: lb://catalog
+              predicates:
+                - Path=/api/v1/menu-categories/**,/api/v1/menu-items/**,/api/v1/menus/**
+
+            - id: deliveryservice
+              uri: lb://deliveryservice
+              predicates:
+                - Path=/api/v1/delivery-agents/**,/api/v1/delivery-assignments/**
+
+            - id: notification
+              uri: lb://notification
+              predicates:
+                - Path=/api/v1/notification-preferences/**,/api/v1/notifications/**,/api/v1/notification-templates/**
+
+            - id: orderservice
+              uri: lb://orderservice
+              predicates:
+                - Path=/api/v1/orders/**
+
+            - id: identity
+              uri: lb://identity
+              predicates:
+                - Path=/api/v1/identity/**
+
+            - id: paymentservice
+              uri: lb://paymentservice
+              predicates:
+                - Path=/api/v1/payments/**
+
+            - id: promotion
+              uri: lb://promotion
+              predicates:
+                - Path=/api/v1/coupons/**,/api/v1/promotion-campaigns/**
+
+            - id: restaurant
+              uri: lb://restaurant
+              predicates:
+                - Path=/api/v1/restaurant-branches/**,/api/v1/restaurants/**
+
+            - id: review
+              uri: lb://review
+              predicates:
+                - Path=/api/v1/restaurant-reviews/**,/api/v1/delivery-reviews/**
+
+            - id: userservice
+              uri: lb://userservice
+              predicates:
+                - Path=/api/v1/users,/api/v1/users/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
+
+server:
+  port: 9999
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

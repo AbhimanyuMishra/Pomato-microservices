@@ -39,6 +39,15 @@ services:
       webconfigserver:
         condition: service_started
 
+  apigateway:
+    <<: *app-common
+    image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-apigateway:${IMAGE_TAG:-latest}
+    ports:
+      - "${API_GATEWAY_HOST_PORT:-9999}:9999"
+    environment:
+      <<: *common-environment
+      SERVER_PORT: "9999"
+
   addressservice:
     <<: *app-common
     image: ghcr.io/${GHCR_OWNER:?Set GHCR_OWNER}/${IMAGE_PREFIX:-pomato}-addressservice:${IMAGE_TAG:-latest}

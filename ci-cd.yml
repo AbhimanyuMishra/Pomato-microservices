@@ -58,6 +58,7 @@ jobs:
           OWNER="${GITHUB_REPOSITORY_OWNER,,}"
 
           SERVICES=(
+            "apigateway:Apigateway/Apigateway"
             "addressservice:addressservice/addressservice"
             "cart:cart/cart"
             "catalog:catalog/catalog"

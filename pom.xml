@@ -10,6 +10,7 @@
     <name>Pomato Microservices</name>
 
     <modules>
+        <module>Apigateway/Apigateway</module>
         <module>addressservice/addressservice</module>
         <module>cart/cart</module>
         <module>catalog/catalog</module>
